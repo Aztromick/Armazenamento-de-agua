@@ -1,0 +1,40 @@
+from colorama import init, Fore, Back, Style
+
+init(autoreset=True)
+
+def cor_vermelha (MuitoBaixo):
+    return f"{Fore.RED}{Style.BRIGHT}{MuitoBaixo}"
+
+def cor_amarela (Baixo):
+    return f"{Fore.YELLOW}{Style.BRIGHT}{Baixo}"
+
+def cor_verde (Ideal):
+    return f"{Fore.GREEN}{Style.BRIGHT}{Ideal}"
+
+def cor_ciano (Alto):
+    return f"{Fore.CYAN}{Style.BRIGHT}{Alto}"
+
+def cor_azul (MuitoAlto):
+    return f"{Fore.BLUE}{Style.BRIGHT}{MuitoAlto}"
+
+
+
+MuitoBaixo = cor_vermelha("Estado crítico, recomenda-se desligamento de proteção.")
+Baixo = cor_amarela("Estado de Alerta, recomenda-se ligar bombas de reserva.")
+Ideal = cor_verde("Estado ideal, recomenda-se manter o fluxo.")
+Alto = cor_ciano("Estado de Alerta, recomenda-se impedir entrada de água.")
+MuitoAlto = cor_azul("Estado crítico, recomenda-se escoamento externo.")
+
+ListaMensagens = [MuitoBaixo, Baixo, Ideal, Alto, MuitoAlto]
+nivel = int(input("Digite nível de 1 a 5 do seu reservatório: "))
+
+if nivel == 1:
+    print(ListaMensagens[0])
+elif nivel == 2:
+    print(ListaMensagens[1])
+elif nivel == 3:
+    print(ListaMensagens[2])
+elif nivel == 4:
+    print(ListaMensagens[3])
+elif nivel == 5:
+    print(ListaMensagens[4])
